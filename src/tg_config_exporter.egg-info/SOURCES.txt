@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+src/tg_config_exporter/__init__.py
+src/tg_config_exporter/__main__.py
+src/tg_config_exporter/exporter.py
+src/tg_config_exporter.egg-info/PKG-INFO
+src/tg_config_exporter.egg-info/SOURCES.txt
+src/tg_config_exporter.egg-info/dependency_links.txt
+src/tg_config_exporter.egg-info/entry_points.txt
+src/tg_config_exporter.egg-info/requires.txt
+src/tg_config_exporter.egg-info/top_level.txt

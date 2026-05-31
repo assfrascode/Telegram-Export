@@ -1,0 +1,2 @@
+Telethon<2,>=1.34
+PyYAML>=6.0

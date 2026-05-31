@@ -1,0 +1,65 @@
+telegram:
+  # You can also use environment variables TG_API_ID and TG_API_HASH.
+  api_id: 123456
+  api_hash: "your_api_hash"
+
+  # First run may ask for the login code in the terminal.
+  # After the session file exists, later exports run without login prompts.
+  phone: "+491234567890"
+  session: "telegram-exporter.session"
+
+  # Let Telethon sleep automatically for smaller flood waits.
+  flood_sleep_threshold: 60
+
+# One takeout context is used for the whole run.
+# Chats are exported one after another; no parallel takeout sessions are started.
+takeout:
+  enabled: true
+  finalize: true
+  resume_existing: true
+  fallback_without_takeout: false
+
+  # Required by Telethon when files/media are included in takeout.
+  # The exporter also validates stale/invalid stored takeout ids before resuming.
+  # 4294967296 = 4 GiB per media file. Lower it if you want to skip huge files.
+  max_file_size: 4294967296
+
+export:
+  output_dir: "exports"
+
+  # Date filters. Use null for no bound.
+  # Examples: "2 weeks ago", "14d", "2026-05-01", "2026-05-01T12:00:00+02:00"
+  since: "2 weeks ago"
+  until: null
+
+  # Optional test limit per chat. Use null for full date range.
+  limit: null
+
+  # Set true for message-only exports.
+  no_media: false
+
+  # Generate messages.html and index.html.
+  html: true
+
+  # Create one combined ZIP and one ZIP per chat.
+  zip_all: true
+  zip_per_chat: true
+
+  # Richer sender names; slower but closer to desktop export.
+  resolve_senders: true
+
+  # Telethon iter_messages wait_time. Increase if Telegram starts rate-limiting.
+  message_wait_time: 0.0
+
+  progress_every: 250
+  overwrite: false
+
+  # You can use usernames, -100... IDs, or objects with title overrides.
+  chats:
+    - "@example_group"
+    - -1001234567890
+    - ref: "@another_group"
+      title: "Another Group"
+
+logging:
+  level: "INFO"

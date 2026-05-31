@@ -1,0 +1,2 @@
+[console_scripts]
+tg-export-from-config = tg_config_exporter.exporter:main

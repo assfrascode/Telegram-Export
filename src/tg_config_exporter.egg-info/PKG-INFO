@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: tg-config-exporter
+Version: 0.2.2
+Summary: Config-only sequential Telegram chat exporter using Telethon.
+Requires-Python: >=3.10
+Requires-Dist: Telethon<2,>=1.34
+Requires-Dist: PyYAML>=6.0
